@@ -1,0 +1,68 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Newsletter Digest GPT API",
+    "description": "AI-powered newsletter digest generator using Gmail and OpenAI",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://your-railway-url.up.railway.app",
+      "description": "Production server"
+    }
+  ],
+  "paths": {
+    "/digest": {
+      "get": {
+        "summary": "Generate Newsletter Digest",
+        "description": "Fetches unread newsletter emails from Gmail, generates AI summaries, and sends a digest email",
+        "responses": {
+          "200": {
+            "description": "Digest generated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "digest sent"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Newsletter digest generated and sent successfully!"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health Check",
+        "description": "Check if Gmail, OpenAI, and email services are configured",
+        "responses": {
+          "200": {
+            "description": "Health status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {"type": "string"},
+                    "gmail_configured": {"type": "boolean"},
+                    "openai_configured": {"type": "boolean"},
+                    "email_configured": {"type": "boolean"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
